@@ -3,9 +3,9 @@ import { create } from "zustand";
 const STORAGE_KEY_OPEN = "terax:antigravity:sidepanel:open";
 const STORAGE_KEY_WIDTH = "terax:antigravity:sidepanel:width";
 
-export const MIN_ANTIGRAVITY_PANEL_WIDTH = 350;
-export const MAX_ANTIGRAVITY_PANEL_WIDTH = 480;
-export const DEFAULT_ANTIGRAVITY_PANEL_WIDTH = 350;
+export const MIN_ANTIGRAVITY_PANEL_WIDTH = 300;
+export const MAX_ANTIGRAVITY_PANEL_WIDTH = 440;
+export const DEFAULT_ANTIGRAVITY_PANEL_WIDTH = 320;
 
 export function clampAntigravityWidth(width: number): number {
   if (!Number.isFinite(width)) return DEFAULT_ANTIGRAVITY_PANEL_WIDTH;

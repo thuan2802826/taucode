@@ -15,10 +15,10 @@
       {
         "label": "main",
         "title": "TauCode",
-        "width": 800,
-        "height": 600,
-        "minWidth": 420,
-        "minHeight": 280,
+        "width": 1280,
+        "height": 720,
+        "minWidth": 800,
+        "minHeight": 540,
         "decorations": false,
         "visible": true,
         "dragDropEnabled": true
@@ -153,13 +153,13 @@
         ]
       }
     ],
-    "createUpdaterArtifacts": true
+    "createUpdaterArtifacts": false
   },
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY4MDRDRDBBRjUxNjVDREMKUldUY1hCYjFDczBFK0dFQUt4TG5WbVJHM3hwWWpwNFBhTTU2RTNQczdJYzViTFFVK3AyTXhtYzIK",
       "endpoints": [
-        "https://github.com/christianvanin/taucode/releases/latest/download/latest.json"
+        "https://github.com/thuan2802826/taucode/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

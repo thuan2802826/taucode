@@ -902,8 +902,12 @@ function AntigravityPaneComponent({
   const route = targetRoute ? `/${targetRoute.replace(/^\//, "")}` : "/";
   const effectiveScreen = initialTargetScreenRef.current || (targetRoute?.includes("settings-standalone") ? "General" : undefined);
   const extraScreenParam = effectiveScreen ? `&targetScreen=${encodeURIComponent(effectiveScreen)}` : "";
+  const isCompactExtensionView = _variant === "panel" || Boolean(targetRoute?.includes("settings-standalone"));
+  const viewModeParams = isCompactExtensionView
+    ? "&extensionView=true&extensionVariant=vs-code"
+    : "&extensionView=false";
 
-  const iframeUrl = `http://127.0.0.1:8085${route}?useWebSocket=true&enableMicrophone=false&extensionView=true&extensionVariant=vs-code&hostTheme=${resolvedMode}${extraScreenParam}${
+  const iframeUrl = `http://127.0.0.1:8085${route}?useWebSocket=true&enableMicrophone=false${viewModeParams}&hostTheme=${resolvedMode}${extraScreenParam}${
     workspaceUri ? `&workspaceUri=${encodeURIComponent(workspaceUri)}` : ""
   }`;
 

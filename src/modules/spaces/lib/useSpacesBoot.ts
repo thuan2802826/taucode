@@ -7,8 +7,8 @@ import { DEFAULT_SPACE_ID } from "@/modules/tabs/lib/useTabs";
 import { isLeaf, type PaneNode } from "@/modules/terminal/lib/panes";
 import { parseWorkspaceScopeKey, type WorkspaceEnv } from "@/modules/workspace";
 import { useEffect, useRef } from "react";
-import { activeSpaceEnv, freshTabCwd } from "./activeSpace";
-import { freshTerminalTab, hydrateTabs } from "./serialize";
+import { activeSpaceEnv } from "./activeSpace";
+import { freshAntigravityTab, hydrateTabs } from "./serialize";
 import {
   deleteSpaceData,
   loadAll,
@@ -275,20 +275,15 @@ export function useSpacesBoot({
 
         setActiveSpaceForNewTabs(active);
 
-        // Apply the space's env+home before the fresh-tab fallback and spawns
-        // below; env is set synchronously so cwd resolution picks WSL vs local.
+        // Apply the space's env+home before hydration/authorization below.
         const env = activeSpaceEnv(cleanedSpaces, active);
-        const restoredHome = await adoptWorkspaceEnv(env);
+        await adoptWorkspaceEnv(env);
 
         // Every space must never be empty, else its tab list shows nothing.
+        // Agent-first default: open Antigravity as the primary workspace tab.
         for (const sp of cleanedSpaces) {
           if (!restored.some((t) => t.spaceId === sp.id)) {
-            const spEnv = sp.env ?? { kind: "local" };
-            const cwd =
-              sp.id === active
-                ? freshTabCwd(spEnv, restoredHome, launchCwd, home)
-                : (sp.root ?? (spEnv.kind === "local" ? (launchCwd ?? home) : null));
-            restored.push(freshTerminalTab(sp.id, cwd, allocId));
+            restored.push(freshAntigravityTab(sp.id, allocId));
           }
         }
 

@@ -17,10 +17,6 @@ jobs:
         include:
           - platform: 'windows-latest'
             args: '--ignore-version-mismatches'
-          - platform: 'macos-latest'
-            args: '--target universal-apple-darwin --ignore-version-mismatches'
-          - platform: 'ubuntu-22.04'
-            args: '--ignore-version-mismatches'
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -63,11 +59,9 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: 'TauCode ${{ github.ref_name }}'
+          releaseName: 'TauCode Antigravity ${{ github.ref_name }}'
           releaseBody: ${{ steps.release_notes.outputs.body }}
           releaseDraft: false
           prerelease: false

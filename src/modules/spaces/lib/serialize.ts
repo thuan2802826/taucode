@@ -4,6 +4,7 @@ import {
   type SplitDir,
 } from "@/modules/terminal/lib/panes";
 import type {
+  AntigravityTab,
   EditorTab,
   MarkdownTab,
   PreviewTab,
@@ -26,7 +27,8 @@ export type SerializedTab =
   | { kind: "editor"; path: string }
   | { kind: "preview"; url: string }
   | { kind: "markdown"; path: string }
-  | { kind: "svg"; path: string };
+  | { kind: "svg"; path: string }
+  | { kind: "antigravity" };
 
 function basename(path: string): string {
   const parts = path.split(/[\\/]/).filter(Boolean);
@@ -65,6 +67,8 @@ export function isSerializableTab(tab: Tab): boolean {
     case "markdown":
     case "svg":
       return true;
+    case "antigravity":
+      return !tab.targetRoute;
     default:
       return false;
   }
@@ -87,6 +91,8 @@ function serializeTab(tab: Tab): SerializedTab | null {
       return { kind: "markdown", path: tab.path };
     case "svg":
       return { kind: "svg", path: tab.path };
+    case "antigravity":
+      return { kind: "antigravity" };
     default:
       return null;
   }
@@ -207,9 +213,28 @@ function hydrateTab(
         title: basename(s.path),
         path: s.path,
       } satisfies SvgTab;
+    case "antigravity":
+      return {
+        id: allocId(),
+        kind: "antigravity",
+        spaceId,
+        title: "Antigravity",
+      } satisfies AntigravityTab;
     default:
       return null;
   }
+}
+
+export function freshAntigravityTab(
+  spaceId: string,
+  allocId: () => number,
+): AntigravityTab {
+  return {
+    id: allocId(),
+    kind: "antigravity",
+    spaceId,
+    title: "Antigravity",
+  };
 }
 
 export function freshTerminalTab(
