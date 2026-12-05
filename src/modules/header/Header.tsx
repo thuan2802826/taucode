@@ -228,7 +228,9 @@ export function Header({
         </div>
       )}
 
-      <SearchInline ref={searchRef} target={searchTarget} compact={compact} />
+      {searchTarget !== null && (
+        <SearchInline ref={searchRef} target={searchTarget} compact={compact} />
+      )}
 
       {onToggleAntigravitySidePanel && (
         <Button

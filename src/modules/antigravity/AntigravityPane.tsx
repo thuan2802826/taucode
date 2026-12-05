@@ -924,22 +924,22 @@ function AntigravityPaneComponent({
     <div ref={containerRef} className="flex h-full w-full flex-col bg-card">
       {/* Pane Body */}
       <div className="relative flex-1 min-h-0 bg-background overflow-hidden flex flex-col">
-        {/* Schermata di caricamento / verifica iniziale */}
+        {/* Màn hình kiểm tra ban đầu */}
         {checking && (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center">
             <HugeiconsIcon icon={Loading03Icon} size={28} className="animate-spin text-primary mb-3" />
-            <p className="text-xs text-muted-foreground">Verifica ambiente locale Antigravity...</p>
+            <p className="text-xs text-muted-foreground">Đang kiểm tra môi trường Antigravity...</p>
           </div>
         )}
 
-        {/* Schermata Errore critico */}
+        {/* Màn hình lỗi */}
         {!checking && error && (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center">
             <div className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive shadow-sm">
               <HugeiconsIcon icon={AlertCircleIcon} size={24} strokeWidth={2} />
             </div>
             <h3 className="mb-1 text-sm font-semibold text-foreground">
-              Errore di connessione / installazione
+              Lỗi kết nối / cài đặt
             </h3>
             <p className="mb-4 max-w-[340px] text-xs text-muted-foreground leading-relaxed break-words">
               {error}
@@ -952,7 +952,7 @@ function AntigravityPaneComponent({
                 className="gap-1.5 text-xs shadow-sm hover:bg-accent"
               >
                 <HugeiconsIcon icon={Refresh01Icon} size={13} />
-                Riprova
+                Thử lại
               </Button>
               <Button
                 size="sm"
@@ -960,13 +960,13 @@ function AntigravityPaneComponent({
                 className="gap-1.5 text-xs shadow-sm"
               >
                 <HugeiconsIcon icon={Download01Icon} size={13} />
-                Scarica / Reinstalla
+                Tải / Cài lại
               </Button>
             </div>
           </div>
         )}
 
-        {/* Not Installed / Downloading State: Primo avvio */}
+        {/* Chưa cài đặt / Đang tải lần đầu */}
         {!checking && !error && (!status?.installed || installing) && (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center">
             <div className="mb-5 flex items-center justify-center">
@@ -977,12 +977,12 @@ function AntigravityPaneComponent({
               />
             </div>
             <h3 className="mb-1.5 text-base font-semibold text-foreground">
-              {installing ? "Configurazione motore AI Antigravity" : "Installa Antigravity nell'IDE"}
+              {installing ? "Đang cài đặt Antigravity Runtime" : "Cài đặt Antigravity"}
             </h3>
             <p className="mb-4 max-w-[340px] text-xs leading-relaxed text-muted-foreground">
               {installing
-                ? "Download e configurazione del runtime locale isolato in corso..."
-                : "Questo IDE utilizza una copia dedicata e isolata di Antigravity nei propri dati locali."}
+                ? "Đang tải và cấu hình runtime cục bộ..."
+                : "Ứng dụng sử dụng bản Antigravity độc lập trong thư mục dữ liệu riêng."}
             </p>
 
             {installing && (
@@ -994,12 +994,12 @@ function AntigravityPaneComponent({
                   />
                 </div>
                 <div className="flex justify-between items-center text-[11px] text-muted-foreground font-mono">
-                  <span>{downloadProgress?.phase === "installing" ? "Installazione in corso..." : `${(downloadProgress?.percentage ?? 0).toFixed(0)}%`}</span>
+                  <span>{downloadProgress?.phase === "installing" ? "Đang giải nén & cài đặt..." : `${(downloadProgress?.percentage ?? 0).toFixed(0)}%`}</span>
                   <span>
                     {downloadProgress
                       ? `${(downloadProgress.downloaded / (1024 * 1024)).toFixed(1)} MB` +
                         (downloadProgress.total ? ` / ${(downloadProgress.total / (1024 * 1024)).toFixed(1)} MB` : "")
-                      : "Preparazione..."}
+                      : "Đang chuẩn bị..."}
                   </span>
                 </div>
               </div>
@@ -1013,14 +1013,14 @@ function AntigravityPaneComponent({
                   className="gap-2 px-6 text-xs font-medium shadow-sm transition-all"
                 >
                   <HugeiconsIcon icon={Download01Icon} size={15} strokeWidth={2} />
-                  Installa ora
+                  Cài đặt ngay
                 </Button>
               </div>
             )}
           </div>
         )}
 
-        {/* Loading / Starting State */}
+        {/* Đang khởi động backend */}
         {!checking && !error && status?.installed && !isReady && !installing && (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center">
             <div className="mb-5 flex size-14 items-center justify-center">
@@ -1031,10 +1031,10 @@ function AntigravityPaneComponent({
               />
             </div>
             <h3 className="mb-1 text-sm font-semibold text-foreground">
-              Avvio del motore Antigravity dedicato
+              Đang khởi động Antigravity
             </h3>
             <p className="max-w-[280px] text-xs text-muted-foreground leading-relaxed">
-              Inizializzazione del processo locale isolato...
+              Đang kết nối tiến trình cục bộ...
             </p>
           </div>
         )}
@@ -1043,9 +1043,9 @@ function AntigravityPaneComponent({
         {!checking && !error && isReady && (
           <div className="relative flex-1 w-full h-full min-h-0 bg-background overflow-hidden overscroll-contain">
             {!iframeLoaded && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm pointer-events-none transition-opacity duration-300">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-background/80 pointer-events-none transition-opacity duration-300">
                 <HugeiconsIcon icon={Loading03Icon} size={22} className="animate-spin text-primary mb-2" />
-                <span className="text-xs text-muted-foreground font-medium">Caricamento workspace...</span>
+                <span className="text-xs text-muted-foreground font-medium">Đang tải giao diện chat...</span>
               </div>
             )}
             {iframeError && (

@@ -2263,15 +2263,17 @@ listen<{
               onNewAntigravity={openAntigravityTab}
               onDockToSidePanel={handleDockAntigravityToSidePanel}
               onDragDockHover={setDragDockHover}
-              onToggleAntigravitySidePanel={toggleAntigravitySidePanel}
+              onToggleAntigravitySidePanel={
+                activeTab?.kind === "antigravity" ? undefined : toggleAntigravitySidePanel
+              }
               isAntigravitySidePanelOpen={isAntigravityPanelOpen}
-              onCompile={handleCompile}
-              onRun={handleRun}
+              onCompile={activeTab?.kind === "antigravity" ? undefined : handleCompile}
+              onRun={activeTab?.kind === "antigravity" ? undefined : handleRun}
               isSkillSpace={isSkillSpace}
               isDefaultSkill={isDefaultSkill}
               hasProjectOpen={Boolean(activeSpace?.root ?? explorerRoot)}
               spaceSwitcher={spaceSwitcher}
-              searchTarget={searchTarget}
+              searchTarget={activeTab?.kind === "antigravity" ? null : searchTarget}
               searchRef={searchInlineRef}
               onOverrideLanguage={setOverrideLanguage}
             />
@@ -2384,7 +2386,7 @@ listen<{
                 </div>
               </ResizablePanel>
 
-              {isAntigravityPanelOpen && (
+              {isAntigravityPanelOpen && activeTab?.kind !== "antigravity" && (
                 <>
                   <ResizableHandle withHandle />
                   <ResizablePanel
